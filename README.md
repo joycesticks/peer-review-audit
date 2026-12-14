@@ -30,7 +30,11 @@ We’ll compare results across the whole sample and then look within papers that
 
 ## Where things stand
 
-**13 December 2026 · Design review.** We’ve tested the software with fictional records and simulated AI replies. No papers have been selected for the study. We have no estimate of how often this happens. The protocol still needs independent review, staffing and formal registration. If the pilot supports going further, the next study would use 1,250 different papers. We’ll report what we learn even if we stop after the pilot.
+**13 December 2026 · Design review.** We’ve tested the software with fictional records and simulated AI replies. No papers have been selected for the study. We have no estimate of how often this happens. We still need to confirm the human review team and register the pilot before selecting papers. If the pilot supports going further, the next study would use 1,250 different papers. We’ll report what we learn even if we stop after the pilot.
+
+**What changed in [Draft 5](PROTOCOL.md#in-house-statistical-checks)?** I originally planned to bring in a separate statistician. We’ll handle the analysis ourselves and run the pilot numbers two different ways. If the answers disagree, we’ll stop and work out why. Both programs could still share a bad assumption. We’ll describe this as an internal check.
+
+The people reading the papers still need to make their own judgments. Running the same paper through AI twice can’t tell us whether two people would agree about what the authors found.
 
 If you read the example above, would you want the result for older patients in the paper even after the authors limited their claim to younger patients? I’d love to hear why in the [ResearchHub discussion](https://www.researchhub.com/proposal/34061/do-papers-omit-results-that-weaken-their-claims/conversation).
 
@@ -39,6 +43,6 @@ If you read the example above, would you want the result for older patients in t
 - [Pilot protocol and decision rules](PROTOCOL.md) with the proposed analysis for the larger study
 - [Reproduction guide](REPRODUCE.md) with the offline demo, software checks and limits
 - [Literature search](retrieve.py), [AI preparation and checks](extract.py), [instructions](model-instructions.txt) and [response format](response.schema.json)
-- [Pilot decision software](pilot.py), [blank private forms](forms.py) and [fictional example](demo.py)
+- [Pilot decision software](pilot.py), [internal cross-check](verify_pilot.py), [blank private forms](forms.py) and [fictional example](demo.py)
 
 Please keep identifiable case material, confidential reviews and unverified allegations out of public comments and issues.

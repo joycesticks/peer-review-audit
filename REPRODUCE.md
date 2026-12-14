@@ -54,7 +54,19 @@ For B, use a separate manifest and job folder only after independent human decis
 
 **Independent reading.** Use `python3 forms.py ../private/blank` to generate empty forms. Keep per-reader copies separate. Match the two searches with the recorded crosswalk. Preserve the original independent decisions before adjudications. Never publish completed forms without a separate rights and disclosure review.
 
-**Pilot assessment.** The analyst runs `python3 -B pilot.py ../private/locked` on a reconciled roster and check file. Keep source IDs, inputs and outputs private until authorized for release. The decision report withholds the comparison of omission rates. It cannot verify underlying evidence, staffing or contracts.
+**Pilot assessment.** The internal custodian uses `python3 -B verify_pilot.py ../private/locked` on a reconciled roster and check file. This is the decision command for Draft 5. Running `pilot.py` by itself skips the comparison. Keep the files and full logs private. Only the permitted summaries go to the decision team. The software cannot verify the underlying evidence, actual masking, staffing or contracts.
+
+### How to check the calculations
+
+Run `python3 -B -m unittest -v test_internal` for the additional checks. The demo also runs both calculations on the two invented pilots. The verification code recomputes reader overlap from sets of detected checks, agreement from two-reader tables and the projection by comparing integer products. It derives the primary reader from rank. Both routines use the same files and definitions. They are internal checks, with no independent statistician involved.
+
+The program requires unchanged input hashes and exactly matching reports. A nonzero exit or missing report means hold. The custodian must also compare the input hashes against the original locked manifest and archive the run after checking its exit status. Record the operator, UTC time, environment, code commit and report digest. Keep any earlier reports so a failed rerun cannot be mistaken for a pass.
+
+Three worked examples in [the tests](test_internal.py) explain why the rules matter.
+
+- **Few paired papers.** If 2 in 100 histories on average have both kinds of checks, repeated random samples of 100 would reach three or more about 32% of the time, assuming independent histories. Other requirements can reduce the chance of proceeding.
+- **Different summaries.** In fictional paper A, three of five weakening results and one of one supporting result stay in the replies. In B the counts are zero of one and one of five. Combining all checks gives a difference of +16.7 percentage points. Giving each paper equal weight in the within-paper comparison gives −30 points. Both estimates describe the same example. This is why the headline rule needs both.
+- **Unequal second searches.** With 147 machine negatives, we would sample 30. Each represents 147/30 or 4.9 histories. Flags and abstentions each have weight one. The separate first-search comparison is unweighted. No weight recovers a check missed by both readers.
 
 ### Two inputs to the pilot assessment
 

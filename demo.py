@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from extract import MODEL, build, reconcile
-from pilot import report
+from verify_pilot import verified_report
 from retrieve import build as pubmed_frame, digest
 from test_pilot import synthetic
 
@@ -126,8 +126,10 @@ def demo():
                 f"Task {task} accepted a simulated answer and treated a missing answer as an abstention."
             )
         for paired in (2, 3):
+            (root / "SYNTHETIC.txt").touch()
             synthetic(root, w=8, both=paired)
-            row = report(root)
+            row = verified_report(root)
+            assert row["internal_cross_check"] == "matched"
             assert (
                 row["projection_pass"] == (paired == 3)
                 and not row["main_release_authorized"]
