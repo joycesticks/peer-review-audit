@@ -5,7 +5,7 @@ import tempfile
 from pathlib import Path
 
 from extract import MODEL, build, reconcile
-from verify_pilot import verified_report
+from verify_pilot import fingerprints, verified_report
 from retrieve import build as pubmed_frame, digest
 from test_pilot import synthetic
 
@@ -128,7 +128,9 @@ def demo():
         for paired in (2, 3):
             (root / "SYNTHETIC.txt").touch()
             synthetic(root, w=8, both=paired)
-            row = verified_report(root)
+            # Simulate the earlier lock on these newly generated fictional files.
+            synthetic_lock = fingerprints(root)
+            row = verified_report(root, expected=synthetic_lock)
             assert row["internal_cross_check"] == "matched"
             assert (
                 row["projection_pass"] == (paired == 3)

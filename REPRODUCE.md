@@ -29,7 +29,7 @@ python3 -B -m unittest discover -v
 | Two fictional papers with both kinds of checks in a pilot of 100 | The proposed projection is too low for a confirmatory study. |
 | Three such papers, other conditions met | The team may consider the larger study. The program cannot authorize it. |
 
-The two-versus-three example is deliberately close to the cutoff. It illustrates a decision we want independently reviewed. Passing a software test tells us nothing about reviewer agreement, the accuracy of an AI model or the actual frequency of missing results.
+The two-versus-three example is deliberately close to the cutoff. It illustrates a boundary we check with two implementations. Passing a software test tells us nothing about reviewer agreement, the accuracy of an AI model or the actual frequency of missing results.
 
 ## What the software does
 
@@ -54,11 +54,33 @@ For B, use a separate manifest and job folder only after independent human decis
 
 **Independent reading.** Use `python3 forms.py ../private/blank` to generate empty forms. Keep per-reader copies separate. Match the two searches with the recorded crosswalk. Preserve the original independent decisions before adjudications. Never publish completed forms without a separate rights and disclosure review.
 
-**Pilot assessment.** The internal custodian uses `python3 -B verify_pilot.py ../private/locked` on a reconciled roster and check file. This is the decision command for Draft 5. Running `pilot.py` by itself skips the comparison. Keep the files and full logs private. Only the permitted summaries go to the decision team. The software cannot verify the underlying evidence, actual masking, staffing or contracts.
+**Pilot assessment.** The internal custodian uses the Draft 6 commands below on a reconciled roster and check file with the original lock record. Running `pilot.py` by itself skips the comparison. Keep the files and full logs private. Only the permitted summaries go to the decision team. The software cannot verify the underlying evidence, actual masking, staffing or contracts.
 
 ### How to check the calculations
 
-Run `python3 -B -m unittest -v test_internal` for the additional checks. The demo also runs both calculations on the two invented pilots. The verification code recomputes reader overlap from sets of detected checks, agreement from two-reader tables and the projection by comparing integer products. It derives the primary reader from rank. Both routines use the same files and definitions. They are internal checks, with no independent statistician involved.
+At the moment of locking, record the hashes of the reconciled files alongside the dated private sign-off. Preserve the JSON in a separate read-only location. Here is an example command for the custodian. Create the archive directory privately first. The command creates a new file only. Do not recreate it from the inputs at decision time.
+
+```sh
+python3 -B - <<'PY'
+import json
+from pathlib import Path
+from verify_pilot import fingerprints
+
+with Path("../archive/pilot-lock.json").open("x", encoding="utf-8") as out:
+    json.dump(fingerprints(Path("../private/locked")), out, indent=2)
+PY
+```
+
+After checking that this is the separately preserved original, run both commands privately. The first report remains with the custodian. The second contains only the allowed decision fields. Withhold a decision if either run fails. Archive the commands, exit codes and private reports before releasing any summary.
+
+```sh
+python3 -B verify_pilot.py ../private/locked --lock ../archive/pilot-lock.json
+python3 -B verify_pilot.py ../private/locked --lock ../archive/pilot-lock.json --decision-only
+```
+
+The JSON must have exactly two keys, `pilot_roster.csv` and `locked_checks.csv`, with lowercase SHA-256 values. Use the [blank forms](forms.py) without extra columns. A matching checksum cannot establish the original record’s authenticity if someone can replace both data and lock. A custodian must independently protect the lock and check its provenance.
+
+Run `python3 -B -m unittest -v test_internal test_lock` for the additional checks. The demo also runs both calculations on the two invented pilots. The verification code recomputes reader overlap from sets of detected checks, agreement from two-reader tables and the projection by comparing integer products. It derives the primary reader from rank. Both routines use the same files and definitions. They are internal checks, with no independent statistician involved.
 
 The program requires unchanged input hashes and exactly matching reports. A nonzero exit or missing report means hold. The custodian must also compare the input hashes against the original locked manifest and archive the run after checking its exit status. Record the operator, UTC time, environment, code commit and report digest. Keep any earlier reports so a failed rerun cannot be mistaken for a pass.
 
@@ -83,4 +105,4 @@ The code uses exact fractions for gate decisions. With K fixed labels and pooled
 
 ## Limits of this release
 
-The rehearsal has not tested live PubMed responses, model performance, actual reader independence, payment mechanisms or availability of review files. The larger study’s final analysis, including bootstrap intervals and redaction bounds, is specified in the protocol. It is outside the pilot decision program and will need separate validation before the main registration.
+A separate count-only check used January 2018, outside the study period. The [rehearsal record](REHEARSAL.md) distinguishes that one test from the offline exercise. Full live retrieval, model performance, actual reader independence, payment mechanisms and availability of review files remain untested. The larger study’s final analysis, including bootstrap intervals and redaction bounds, is specified in the protocol. It is outside the pilot decision program and will need separate validation before the main registration.

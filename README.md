@@ -30,9 +30,15 @@ We’ll compare results across the whole sample and then look within papers that
 
 ## Where things stand
 
+**14 December 2026 · Preparing the pilot.** We [looked for earlier studies](PRIOR_WORK.md) and found researchers who tracked whether scientists did what they promised during review. Our question starts a step later. If the scientists already ran the test and told the reviewer what happened, does the answer predict who else gets to see it?
+
+[Draft 6](PROTOCOL.md) includes a [reader guide with nine examples](CODEBOOK.md#practice-cases-and-answer-key). Take the same surprising result and change just one thing. If it’s in a supplement, it counts as published. If we can’t open the supplement, we can’t tell. Those are two different answers.
+
+The [preparation checklist](REGISTRATION.md) shows what is still open. The [software test record](REHEARSAL.md) includes fictional examples and the exact files we tested.
+
 **13 December 2026 · Design review.** We’ve tested the software with fictional records and simulated AI replies. No papers have been selected for the study. We have no estimate of how often this happens. We still need to confirm the human review team and register the pilot before selecting papers. If the pilot supports going further, the next study would use 1,250 different papers. We’ll report what we learn even if we stop after the pilot.
 
-**What changed in [Draft 5](PROTOCOL.md#in-house-statistical-checks)?** I originally planned to bring in a separate statistician. We’ll handle the analysis ourselves and run the pilot numbers two different ways. If the answers disagree, we’ll stop and work out why. Both programs could still share a bad assumption. We’ll describe this as an internal check.
+**What changed in [Draft 5](https://github.com/joycesticks/peer-review-audit/blob/3a5500a745f0b3b15621f26f8c41c073ba0efbb7/PROTOCOL.md#in-house-statistical-checks)?** I originally planned to bring in a separate statistician. We’ll handle the analysis ourselves and run the pilot numbers two different ways. If the answers disagree, we’ll stop and work out why. Both programs could still share a bad assumption. We’ll describe this as an internal check.
 
 The people reading the papers still need to make their own judgments. Running the same paper through AI twice can’t tell us whether two people would agree about what the authors found.
 

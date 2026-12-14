@@ -37,7 +37,7 @@ class CheckInternal(unittest.TestCase):
         ]:
             with self.subTest(inputs=inputs):
                 synthetic(self.root, **inputs)
-                result = verify.verified_report(self.root)
+                result = verify.verified_report(self.root, expected=verify.fingerprints(self.root))
                 self.assertEqual(result["decision"], verify.DECISIONS[outcome])
                 self.assertFalse(result["main_release_authorized"])
 
@@ -56,7 +56,7 @@ class CheckInternal(unittest.TestCase):
             writer = csv.DictWriter(dest, fieldnames=list(entries[0]))
             writer.writeheader()
             writer.writerows(entries)
-        result = verify.verified_report(self.root)
+        result = verify.verified_report(self.root, expected=verify.fingerprints(self.root))
         self.assertEqual(
             result["first_pass_known_checks"], {"weakens": 11, "supports": 33}
         )
@@ -88,21 +88,26 @@ class CheckInternal(unittest.TestCase):
         with patch.object(pilot, "report", return_value=altered), self.assertRaises(
             ValueError
         ):
-            verify.verified_report(self.root)
+            verify.verified_report(self.root, expected=verify.fingerprints(self.root))
 
     def test_source_change_stops_release(self):
+        expected = verify.fingerprints(self.root)
         with patch.object(
-            verify, "fingerprints", side_effect=[{"a": "old"}, {"a": "new"}]
+            verify, "fingerprints", side_effect=[expected, {"a": "new"}]
         ), self.assertRaises(ValueError):
-            verify.verified_report(self.root)
+            verify.verified_report(self.root, expected=expected)
 
     def test_cli_withholds_cross_table_and_ids(self):
-        command = [sys.executable, "-B", verify.__file__, str(self.root)]
+        lock = self.root / "synthetic-lock.json"
+        lock.write_text(json.dumps(verify.fingerprints(self.root)))
+        command = [sys.executable, "-B", verify.__file__, str(self.root),
+                   "--lock", str(lock)]
         output = subprocess.check_output(command, text=True)
         self.assertEqual(json.loads(output)["internal_cross_check"], "matched")
         self.assertNotIn("S001", output)
         self.assertNotIn("contrast", output)
         synthetic(self.root, repeat=True)
+        lock.write_text(json.dumps(verify.fingerprints(self.root)))
         blocked = subprocess.run(command, text=True, capture_output=True)
         self.assertNotEqual(blocked.returncode, 0)
         self.assertEqual(blocked.stdout, "")

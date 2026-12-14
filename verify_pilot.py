@@ -2,6 +2,7 @@
 import argparse
 import csv
 import json
+import re
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
@@ -129,8 +130,29 @@ def fingerprints(folder):
     return {name: sha256((folder / name).read_bytes()).hexdigest() for name in FILES}
 
 
-def verified_report(folder):
+def load_lock(path):
+    """The custodian supplies the original separately preserved checksum record."""
+    def unique_pairs(pairs):
+        if len(pairs) != len(dict(pairs)):
+            raise ValueError("Duplicate lock key")
+        return dict(pairs)
+
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_pairs)
+
+
+def verified_report(folder, *, expected):
+    if (
+        not isinstance(expected, dict)
+        or expected.keys() != set(FILES)
+        or any(
+            not isinstance(v, str) or not re.fullmatch("[0-9a-f]{64}", v)
+            for v in expected.values()
+        )
+    ):
+        raise ValueError("Hold. Expected two original SHA-256 values.")
     hashes = fingerprints(folder)
+    if hashes != expected:
+        raise ValueError("Hold. Pilot input differs from the original lock.")
     original = pilot.report(folder)
     check = recalculate(folder)
     if hashes != fingerprints(folder) or original != check:
@@ -147,12 +169,35 @@ def verified_report(folder):
     )
 
 
+def decision_copy(report):
+    """Allow-list the summary for the decision team. The complete report stays private."""
+    summary = {key: report[key] for key in (
+        "histories", "first_pass_known_checks", "distinct_papers", "paired_papers",
+        "detection_agreement", "yield_pass", "agreement_pass", "projection_pass",
+        "decision", "main_release_authorized", "internal_cross_check", "source",
+    )}
+    summary["agreement"] = {
+        task: {key: report["agreement"][task][key] for key in (
+            "n", "agreement", "ac1", "positive_agreement", "review_all_rare_calls",
+            "passed",
+        ) if key in report["agreement"][task]}
+        for task in ("central", "direction", "placement")
+    }
+    return summary
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--lock", type=Path, required=True,
+                        help="Separately preserved JSON with the two original hashes")
+    parser.add_argument("--decision-only", action="store_true",
+                        help="Withhold the private file hashes and rare-call counts")
     args = parser.parse_args()
     try:
-        summary = verified_report(args.folder)
+        summary = verified_report(args.folder, expected=load_lock(args.lock))
+        if args.decision_only:
+            summary = decision_copy(summary)
     except (
         ValueError,
         KeyError,

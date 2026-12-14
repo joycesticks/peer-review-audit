@@ -1,10 +1,12 @@
-"""Offline feasibility report for the v3.1 draft. No publication rates or contrast by direction."""
+"""Single calculation only. Use verify_pilot.py for the locked decision. No publication rates or contrast by direction."""
 from fractions import Fraction as F
 import argparse, csv, json
 from pathlib import Path
 from math import comb
 from collections import Counter
 from hashlib import sha256
+
+from forms import HEADERS
 
 tasks = {
     "central": ("primary", "indirect", "exclude"),
@@ -59,12 +61,15 @@ def read(folder, stem):
     with (folder / (stem + ".csv")).open(encoding="utf-8-sig", newline="") as h:
         rr = csv.DictReader(h)
         check(
-            rr.fieldnames and len(set(rr.fieldnames)) == len(rr.fieldnames),
+            rr.fieldnames and sorted(rr.fieldnames) == sorted(HEADERS[stem].split(",")),
             "Bad header in " + stem,
         )
-        return [
-            {k: v.strip() for k, v in row.items()} for row in rr if any(row.values())
-        ]
+        records = []
+        for row in rr:
+            check(None not in row and None not in row.values(), "Bad CSV row width")
+            if any(row.values()):
+                records.append({k: v.strip() for k, v in row.items()})
+        return records
 
 
 def report(folder):
