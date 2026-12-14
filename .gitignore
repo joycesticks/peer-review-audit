@@ -1,0 +1,7 @@
+*
+!/.gitignore
+!/*.py
+!/*.md
+!/response.schema.json
+!/model-instructions.txt
+!/requirements.txt

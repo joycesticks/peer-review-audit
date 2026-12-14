@@ -1,0 +1,77 @@
+{
+  "type": "object",
+  "properties": {
+    "task": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B"
+      ]
+    },
+    "record_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "flag",
+        "negative",
+        "abstain"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "request_locator": {
+            "type": "string"
+          },
+          "original_claim_ref": {
+            "type": "string"
+          },
+          "completion_or_result": {
+            "type": "string"
+          },
+          "reply_locator": {
+            "type": "string"
+          },
+          "published_claim": {
+            "type": "string"
+          },
+          "published_locator": {
+            "type": "string"
+          },
+          "search_record": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "request_locator",
+          "original_claim_ref",
+          "completion_or_result",
+          "reply_locator",
+          "published_claim",
+          "published_locator",
+          "search_record"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "task",
+    "record_id",
+    "decision",
+    "reason",
+    "matches"
+  ],
+  "additionalProperties": false
+}
