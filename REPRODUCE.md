@@ -8,15 +8,16 @@ Use Python 3.12 from this directory.
 
 ```sh
 python3 -B demo.py
-python3 -B -m unittest discover -v
+python3 -B -m unittest -v test_workflow test_pilot test_internal test_lock
 ```
 
-The optional PDF check skips if the packages listed in [requirements.txt](requirements.txt) are absent. To include it, use a separate environment with those packages installed.
+The pilot demo uses the standard library. The PDF test skips without its optional packages. The [main-study simulation](MAIN_REHEARSAL.md) requires NumPy. For the full suite install the pinned [dependencies](requirements.txt) once in a separate environment. Installation needs network access unless the packages are cached. The tests and demonstrations run offline.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
+python3 -B main_demo.py
 python3 -B -m unittest discover -v
 ```
 
@@ -105,4 +106,4 @@ The code uses exact fractions for gate decisions. With K fixed labels and pooled
 
 ## Limits of this release
 
-A separate count-only check used January 2018, outside the study period. The [rehearsal record](REHEARSAL.md) distinguishes that one test from the offline exercise. Full live retrieval, model performance, actual reader independence, payment mechanisms and availability of review files remain untested. The larger study’s final analysis, including bootstrap intervals and redaction bounds, is specified in the protocol. It is outside the pilot decision program and will need separate validation before the main registration.
+A separate count-only check used January 2018, outside the study period. The [rehearsal record](REHEARSAL.md) distinguishes that one test from the offline exercise. Full live retrieval, model performance, actual reader independence, payment mechanisms and availability of review files remain untested. The [separate main software](MAIN_REHEARSAL.md) exercises intervals and bounds on invented records only. It has no pilot file reader. The final analysis still requires a separate freeze and validation before the linked registration.

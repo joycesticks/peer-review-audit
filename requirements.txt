@@ -1,4 +1,6 @@
-# The PDF reader and image renderer need these. Other modules use the standard library.
+# PDF parsing and rendering.
 pypdf==6.21.4
 pypdfium2==5.13.0
 Pillow==13.0.0
+# For the separate main-study simulation and its tests.
+numpy==2.3.5

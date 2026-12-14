@@ -30,6 +30,8 @@ We’ll compare results across the whole sample and then look within papers that
 
 ## Where things stand
 
+**14 December 2026 · A test with made-up papers.** Would you be as confident in 200 results if they came from 25 papers as you would if they came from 100? We [ran both versions](MAIN_REHEARSAL.md) with the same number of results on each side. The difference was exactly the same. How certain we could be about it changed enough to change the conclusion. These are software checks. We have no study results, the pilot remains unregistered and we haven’t selected papers.
+
 **14 December 2026 · Preparing the pilot.** We [looked for earlier studies](PRIOR_WORK.md) and found researchers who tracked whether scientists did what they promised during review. Our question starts a step later. If the scientists already ran the test and told the reviewer what happened, does the answer predict who else gets to see it?
 
 [Draft 6](PROTOCOL.md) includes a [reader guide with nine examples](CODEBOOK.md#practice-cases-and-answer-key). Take the same surprising result and change just one thing. If it’s in a supplement, it counts as published. If we can’t open the supplement, we can’t tell. Those are two different answers.
@@ -49,6 +51,7 @@ If you read the example above, would you want the result for older patients in t
 - [Pilot protocol and decision rules](PROTOCOL.md) with the proposed analysis for the larger study
 - [Reproduction guide](REPRODUCE.md) with the offline demo, software checks and limits
 - [Literature search](retrieve.py), [AI preparation and checks](extract.py), [instructions](model-instructions.txt) and [response format](response.schema.json)
+- [Main-study rehearsal](MAIN_REHEARSAL.md) with [fictional inputs](main_demo.py), [primary estimates](main_analysis.py), [cross-check](check_main.py), [missing-data scenarios](sensitivity.py) and [model validation](validation.py)
 - [Pilot decision software](pilot.py), [internal cross-check](verify_pilot.py), [blank private forms](forms.py) and [fictional example](demo.py)
 
 Please keep identifiable case material, confidential reviews and unverified allegations out of public comments and issues.
